@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xpence | Home</title>
+    <link rel="stylesheet" href="./src/output.css">
+</head>
+<body class="overflow-x-hidden">
+    
+    <!--Header Section-->
+    <header class=" bg-blue-700">
+        <nav  class="p-6 container mx-auto flex justify-between items-center space-x-30">
+            <h1 class="text-5xl text-white font-bold">Xpence</h1>
+            <div>
+                <p class="text-white italic">"Add, remove and Track you Expenses on the go..."</p>
+            </div>
+        </nav>
+    </header>
+
+    <!--Main Section-->
+    <main class="relative">
+        <!--section 1-->
+        <section class="container mx-auto h-100 min-w-lvw mt-10">
+            <h1 class="text-black font-bold text-4xl text-center">We are here to help you reach your financial freedom!</h1>
+
+            <div class="flex m-5 justify-between">
+                <!--Input Fields-->
+                <div class="flex flex-col justify-center items-center space-y-5 mt-15">
+                    <!--Expense Name Input-->
+                        <input type="text"
+                            placeholder="Expense name"
+                            class="border border-blue-700 w-130 ps-5 focus:outline-none h-15 rounded"
+                            id="expName">
+                    <!--Expense Amount Input-->
+                        <input type="number"
+                            placeholder="Expense amount"
+                            class="border border-blue-700 w-130 ps-5 focus:outline-none h-15 rounded"
+                            id="amt">
+                    <!--Category and Date Input-->
+                        <div class="grid grid-cols-2 space-x-1">
+                            <div>
+                                <input list="categoryList" id="category" placeholder="Select or type"
+                                class="border border-blue-700 w-64 ps-5 focus:outline-none h-15 rounded">
+
+                                <datalist id="categoryList">
+                                    <option value="Grocerry">
+                                    <option value="Loan">
+                                    <option value="Fee">
+                                    <option value="Personals">
+                                    <option value="Other">
+                                </datalist>
+                            </div>
+
+                            <input type="date"
+                            placeholder="Expense amount"
+                            class="border border-blue-700 w-65 ps-5 focus:outline-none h-15 rounded px-5"
+                            id="date">
+                        </div>
+                        <button id="addBtn"
+                            class="py-2 px-5 bg-blue-700 text-white w-130 h-15 hover:cursor-pointer hover:border-2 hover:border-blue-700 hover:bg-white hover:text-blue-700"
+                        >Add Expense</button>
+                </div>
+
+                <!--Stats-->
+                <div class="flex flex-col mt-15 space-y-2 mx-15">
+                    <div>
+                        <h1 class="text-2xl text-red-700 font-semibold inline-block border-2 border-blue-700 w-60 text-center h-15"><span id="totExp">₹0</span></h1><br>
+                        <h1 class="text-2xl text-white bg-blue-700 font-semibold inline-block w-60 text-center">Total Expense</h1>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl text-orange-500 font-semibold inline-block border-2 border-blue-700 w-60 text-center h-15"><span id="highestExp">₹0</span></h1><br>
+                        <h1 class="text-2xl text-white bg-blue-700 font-semibold inline-block w-60 text-center">Highest Expense</h1>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl text-green-700 font-semibold inline-block border-2 border-blue-700 w-60 text-center h-15"><span id="lowestExp">₹0</span></h1><br>
+                        <h1 class="text-2xl text-white bg-blue-700 font-semibold inline-block w-60 text-center">Lowest Expense</h1>
+                    </div>
+                </div>
+
+                <!--Graph-->
+                <div class="border-2 border-blue-700 w-100 mt-15 relative">
+                    <h1 class="text-center italic">stats</h1>
+                </div>
+            </div>
+
+            <p id="status"
+               class="text-violet-600 text-center font-bold mt-5 hidden"
+            >✔️Expense Added Successfully!</p>
+        </section>
+
+        <!--section 2-->
+        <section class="container mx-auto h-auto">
+            <div class="m-15">
+                <div class="flex flex-col items-center justify-center space-y-13" id="emptyList" >
+                    <p class="text-red-600 text-2xl text-center capitalize italic">You don't have any Expenses, added to the list!</p>
+                </div>
+                <div id="expContainer"
+                    class="mt-20">
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="h-30 border border-gray-300 w-screen bg-blue-700">
+            <div class="container mx-auto m-10 ">
+                
+                <h1 class="text-2xl text-white font-semibold inline-block">Total Expense: <span id="totExp">₹0</span></h1>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script/index.js"></script>
+</body>
+</html>
