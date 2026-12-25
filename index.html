@@ -1,117 +1,222 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xpence | Home</title>
+
+    <meta name="description" content="Xpence - Track, manage and monitor your daily expenses.">
+
+    <title>Xpence | Expense Tracker</title>
+
+    <!-- Tailwind CSS -->
     <link rel="stylesheet" href="./src/output.css">
 </head>
-<body class="overflow-x-hidden">
-    
-    <!--Header Section-->
-    <header class=" bg-blue-700">
-        <nav  class="p-6 container mx-auto flex justify-between items-center space-x-30">
-            <h1 class="text-5xl text-white font-bold">Xpence</h1>
-            <div>
-                <p class="text-white italic">"Add, remove and Track you Expenses on the go..."</p>
-            </div>
+
+<body class="min-h-screen overflow-x-hidden bg-gray-50 text-gray-900">
+
+    <!-- Header -->
+    <header class="bg-blue-700 shadow-md">
+        <nav class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 sm:flex-row">
+
+            <h1 class="text-4xl font-bold text-white">
+                Xpence
+            </h1>
+
+            <p class="text-center text-sm italic text-white sm:text-base">
+                "Add, remove and track your expenses on the go..."
+            </p>
+
         </nav>
     </header>
 
-    <!--Main Section-->
-    <main class="relative">
-        <!--section 1-->
-        <section class="container mx-auto h-100 min-w-lvw mt-10">
-            <h1 class="text-black font-bold text-4xl text-center">We are here to help you reach your financial freedom!</h1>
+    <main class="mx-auto max-w-7xl px-4 py-10">
 
-            <div class="flex m-5 justify-between">
-                <!--Input Fields-->
-                <div class="flex flex-col justify-center items-center space-y-5 mt-15">
-                    <!--Expense Name Input-->
-                        <input type="text"
+        <!-- Section 1: Expense Form and Statistics -->
+        <section>
+
+            <h2 class="mb-10 text-center text-2xl font-bold sm:text-3xl">
+                We are here to help you reach your financial freedom!
+            </h2>
+
+            <div class="grid grid-cols-1 gap-10 lg:grid-cols-2">
+
+                <!-- Expense Form -->
+                <div class="rounded-lg bg-white p-6 shadow-md">
+
+                    <h3 class="mb-6 text-xl font-semibold text-blue-700">
+                        Add New Expense
+                    </h3>
+
+                    <form id="expenseForm" class="flex flex-col gap-5">
+
+                        <!-- Expense Name -->
+                        <input
+                            type="text"
+                            id="expName"
                             placeholder="Expense name"
-                            class="border border-blue-700 w-130 ps-5 focus:outline-none h-15 rounded"
-                            id="expName">
-                    <!--Expense Amount Input-->
-                        <input type="number"
-                            placeholder="Expense amount"
-                            class="border border-blue-700 w-130 ps-5 focus:outline-none h-15 rounded"
-                            id="amt">
-                    <!--Category and Date Input-->
-                        <div class="grid grid-cols-2 space-x-1">
-                            <div>
-                                <input list="categoryList" id="category" placeholder="Select or type"
-                                class="border border-blue-700 w-64 ps-5 focus:outline-none h-15 rounded">
+                            required
+                            class="h-12 w-full rounded border border-blue-700 px-4 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                        >
 
-                                <datalist id="categoryList">
-                                    <option value="Grocerry">
-                                    <option value="Loan">
-                                    <option value="Fee">
-                                    <option value="Personals">
-                                    <option value="Other">
-                                </datalist>
-                            </div>
-
-                            <input type="date"
+                        <!-- Expense Amount -->
+                        <input
+                            type="number"
+                            id="amt"
                             placeholder="Expense amount"
-                            class="border border-blue-700 w-65 ps-5 focus:outline-none h-15 rounded px-5"
-                            id="date">
+                            min="0.01"
+                            step="0.01"
+                            required
+                            class="h-12 w-full rounded border border-blue-700 px-4 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                        >
+
+                        <!-- Category and Date -->
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+                            <input
+                                list="categoryList"
+                                id="category"
+                                placeholder="Select or type category"
+                                required
+                                class="h-12 w-full rounded border border-blue-700 px-4 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            >
+
+                            <datalist id="categoryList">
+                                <option value="Grocery">
+                                <option value="Loan">
+                                <option value="Fee">
+                                <option value="Personal">
+                                <option value="Other">
+                            </datalist>
+
+                            <input
+                                type="date"
+                                id="date"
+                                required
+                                class="h-12 w-full rounded border border-blue-700 px-4 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            >
+
                         </div>
-                        <button id="addBtn"
-                            class="py-2 px-5 bg-blue-700 text-white w-130 h-15 hover:cursor-pointer hover:border-2 hover:border-blue-700 hover:bg-white hover:text-blue-700"
-                        >Add Expense</button>
+
+                        <!-- Add Button -->
+                        <button
+                            type="submit"
+                            id="addBtn"
+                            class="h-12 w-full rounded bg-blue-700 font-semibold text-white transition hover:bg-blue-800"
+                        >
+                            Add Expense
+                        </button>
+
+                    </form>
+
+                    <p
+                        id="status"
+                        role="status"
+                        aria-live="polite"
+                        class="mt-5 hidden text-center font-bold text-green-600"
+                    >
+                        Expense added successfully!
+                    </p>
+
                 </div>
 
-                <!--Stats-->
-                <div class="flex flex-col mt-15 space-y-2 mx-15">
-                    <div>
-                        <h1 class="text-2xl text-red-700 font-semibold inline-block border-2 border-blue-700 w-60 text-center h-15"><span id="totExp">₹0</span></h1><br>
-                        <h1 class="text-2xl text-white bg-blue-700 font-semibold inline-block w-60 text-center">Total Expense</h1>
+                <!-- Statistics -->
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-3 lg:grid-cols-1">
+
+                    <!-- Total Expense -->
+                    <div class="overflow-hidden rounded-lg bg-white text-center shadow-md">
+                        <p
+                            id="totExp"
+                            class="py-5 text-3xl font-bold text-red-700"
+                        >
+                            ₹0.00
+                        </p>
+                        <h3 class="bg-blue-700 py-2 font-semibold text-white">
+                            Total Expense
+                        </h3>
                     </div>
-                    <div>
-                        <h1 class="text-2xl text-orange-500 font-semibold inline-block border-2 border-blue-700 w-60 text-center h-15"><span id="highestExp">₹0</span></h1><br>
-                        <h1 class="text-2xl text-white bg-blue-700 font-semibold inline-block w-60 text-center">Highest Expense</h1>
+
+                    <!-- Highest Expense -->
+                    <div class="overflow-hidden rounded-lg bg-white text-center shadow-md">
+                        <p
+                            id="highestExp"
+                            class="py-5 text-3xl font-bold text-orange-500"
+                        >
+                            ₹0.00
+                        </p>
+                        <h3 class="bg-blue-700 py-2 font-semibold text-white">
+                            Highest Expense
+                        </h3>
                     </div>
-                    <div>
-                        <h1 class="text-2xl text-green-700 font-semibold inline-block border-2 border-blue-700 w-60 text-center h-15"><span id="lowestExp">₹0</span></h1><br>
-                        <h1 class="text-2xl text-white bg-blue-700 font-semibold inline-block w-60 text-center">Lowest Expense</h1>
+
+                    <!-- Lowest Expense -->
+                    <div class="overflow-hidden rounded-lg bg-white text-center shadow-md">
+                        <p
+                            id="lowestExp"
+                            class="py-5 text-3xl font-bold text-green-700"
+                        >
+                            ₹0.00
+                        </p>
+                        <h3 class="bg-blue-700 py-2 font-semibold text-white">
+                            Lowest Expense
+                        </h3>
                     </div>
+
                 </div>
 
-                <!--Graph-->
-                <div class="border-2 border-blue-700 w-100 mt-15 relative">
-                    <h1 class="text-center italic">stats</h1>
-                </div>
             </div>
 
-            <p id="status"
-               class="text-violet-600 text-center font-bold mt-5 hidden"
-            >✔️Expense Added Successfully!</p>
         </section>
 
-        <!--section 2-->
-        <section class="container mx-auto h-auto">
-            <div class="m-15">
-                <div class="flex flex-col items-center justify-center space-y-13" id="emptyList" >
-                    <p class="text-red-600 text-2xl text-center capitalize italic">You don't have any Expenses, added to the list!</p>
-                </div>
-                <div id="expContainer"
-                    class="mt-20">
-                    
-                </div>
+        <!-- Section 2: Expense List -->
+        <section class="mt-16">
+
+            <h2 class="mb-8 text-center text-2xl font-bold">
+                Your Expenses
+            </h2>
+
+            <!-- Empty State -->
+            <div
+                id="emptyList"
+                class="py-10 text-center"
+            >
+                <p class="text-lg italic text-red-600">
+                    You don't have any expenses added to the list!
+                </p>
             </div>
+
+            <!-- Dynamic Expense Container -->
+            <div
+                id="expContainer"
+                class="space-y-4"
+            >
+            </div>
+
         </section>
+
     </main>
 
-    <footer>
-        <div class="h-30 border border-gray-300 w-screen bg-blue-700">
-            <div class="container mx-auto m-10 ">
-                
-                <h1 class="text-2xl text-white font-semibold inline-block">Total Expense: <span id="totExp">₹0</span></h1>
-            </div>
+    <!-- Footer -->
+    <footer class="mt-16 bg-blue-700 py-6">
+
+        <div class="mx-auto max-w-7xl px-4 text-center">
+
+            <p class="text-lg font-semibold text-white">
+                Total Expense:
+                <span id="footerTotal">₹0.00</span>
+            </p>
+
+            <p class="mt-2 text-sm text-blue-100">
+                © 2026 Xpence. All rights reserved.
+            </p>
+
         </div>
+
     </footer>
 
-    <script src="./script/index.js"></script>
+    <!-- JavaScript -->
+    <script src="./script/index.js" defer></script>
+
 </body>
 </html>
+
